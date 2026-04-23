@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://ch4gwle264ox1"]
+
+[ext_resource type="Script" uid="uid://dcof6a853vety" path="res://Objects/ball_ui.gd" id="1_hca0h"]
+[ext_resource type="Texture2D" uid="uid://bfwg6fl4y4y62" path="res://Sprites/Ballz.png" id="1_hjhns"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hca0h"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58151"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qh3cb"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66uqk"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61qi6"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ln77"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_401c1"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsds5"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1w178"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0die"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoeo5"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yo5eg"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgh38"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(416, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hay5q"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(448, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umhv5"]
+atlas = ExtResource("1_hjhns")
+region = Rect2(480, 0, 32, 32)
+
+[node name="Ball UI" type="Control" unique_id=1847656112]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hca0h")
+
+[node name="1" type="TextureRect" parent="." unique_id=1628317913]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_hca0h")
+stretch_mode = 4
+
+[node name="2" type="TextureRect" parent="." unique_id=430321256]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_58151")
+stretch_mode = 4
+
+[node name="3" type="TextureRect" parent="." unique_id=103451019]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_qh3cb")
+stretch_mode = 4
+
+[node name="4" type="TextureRect" parent="." unique_id=698515726]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_66uqk")
+stretch_mode = 4
+
+[node name="5" type="TextureRect" parent="." unique_id=790379356]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_61qi6")
+stretch_mode = 4
+
+[node name="6" type="TextureRect" parent="." unique_id=2002724263]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_7ln77")
+stretch_mode = 4
+
+[node name="7" type="TextureRect" parent="." unique_id=1301390660]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_401c1")
+stretch_mode = 4
+
+[node name="8" type="TextureRect" parent="." unique_id=20310085]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_xsds5")
+stretch_mode = 4
+
+[node name="9" type="TextureRect" parent="." unique_id=986162484]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_1w178")
+stretch_mode = 4
+
+[node name="10" type="TextureRect" parent="." unique_id=2048682217]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_h0die")
+stretch_mode = 4
+
+[node name="11" type="TextureRect" parent="." unique_id=262890224]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_eoeo5")
+stretch_mode = 4
+
+[node name="12" type="TextureRect" parent="." unique_id=176901481]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_yo5eg")
+stretch_mode = 4
+
+[node name="13" type="TextureRect" parent="." unique_id=1706151841]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_wgh38")
+stretch_mode = 4
+
+[node name="14" type="TextureRect" parent="." unique_id=843222957]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_hay5q")
+stretch_mode = 4
+
+[node name="15" type="TextureRect" parent="." unique_id=832934220]
+visible = false
+layout_mode = 0
+texture = SubResource("AtlasTexture_umhv5")
+stretch_mode = 4

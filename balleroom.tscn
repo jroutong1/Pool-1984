@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://ywqd8frdkc7v"]
+
+[ext_resource type="PackedScene" uid="uid://bnhrv0tpvgq5v" path="res://Objects/table.tscn" id="1_rtxny"]
+[ext_resource type="PackedScene" uid="uid://cv4qm3xg52lyu" path="res://Objects/ball.tscn" id="2_xk26e"]
+
+[node name="Balleroom" type="Node2D" unique_id=657748663]
+metadata/_edit_lock_ = true
+
+[node name="BG" type="ColorRect" parent="." unique_id=1719132966]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0.22352941, 1)
+
+[node name="Table" parent="." unique_id=531561431 instance=ExtResource("1_rtxny")]
+position = Vector2(352, 192)
+
+[node name="Ball" parent="." unique_id=676034655 instance=ExtResource("2_xk26e")]
+position = Vector2(586, 192)
+freeze_mode = 1
+
+[node name="Ball2" parent="." unique_id=2057164239 instance=ExtResource("2_xk26e")]
+position = Vector2(244, 209)
+bal = 9
+
+[node name="Ball3" parent="." unique_id=81691988 instance=ExtResource("2_xk26e")]
+position = Vector2(216, 159)
+bal = 12
+
+[node name="Ball4" parent="." unique_id=1920740423 instance=ExtResource("2_xk26e")]
+position = Vector2(216, 192)
+bal = 13
+
+[node name="Ball5" parent="." unique_id=1893473875 instance=ExtResource("2_xk26e")]
+position = Vector2(244, 142)
+bal = 7
+
+[node name="Ball6" parent="." unique_id=144881124 instance=ExtResource("2_xk26e")]
+position = Vector2(300, 175)
+bal = 2
+
+[node name="Ball7" parent="." unique_id=1526825361 instance=ExtResource("2_xk26e")]
+position = Vector2(300, 209)
+bal = 3
+
+[node name="Ball8" parent="." unique_id=60712819 instance=ExtResource("2_xk26e")]
+position = Vector2(272, 225)
+bal = 6
+
+[node name="Ball9" parent="." unique_id=937931043 instance=ExtResource("2_xk26e")]
+position = Vector2(272, 192)
+bal = 5
+
+[node name="Ball10" parent="." unique_id=307831311 instance=ExtResource("2_xk26e")]
+position = Vector2(272, 159)
+bal = 4
+
+[node name="Ball11" parent="." unique_id=1220282567 instance=ExtResource("2_xk26e")]
+position = Vector2(244, 242)
+bal = 10
+
+[node name="Ball12" parent="." unique_id=4925679 instance=ExtResource("2_xk26e")]
+position = Vector2(216, 225)
+bal = 14
+
+[node name="Ball13" parent="." unique_id=1939698990 instance=ExtResource("2_xk26e")]
+position = Vector2(244, 175)
+bal = 8
+
+[node name="Ball14" parent="." unique_id=251628630 instance=ExtResource("2_xk26e")]
+position = Vector2(328, 192)
+bal = 1
+
+[node name="Ball15" parent="." unique_id=888365135 instance=ExtResource("2_xk26e")]
+position = Vector2(216, 258)
+bal = 15
+
+[node name="Ball16" parent="." unique_id=1598218750 instance=ExtResource("2_xk26e")]
+position = Vector2(216, 126)
+bal = 11

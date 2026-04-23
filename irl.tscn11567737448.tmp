@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://bs3ofc6y1m6ex"]
+
+[ext_resource type="PackedScene" uid="uid://ywqd8frdkc7v" path="res://balleroom.tscn" id="1_tna5e"]
+[ext_resource type="Script" uid="uid://dliw0nkh8kjtu" path="res://player.gd" id="3_dwxf4"]
+[ext_resource type="Texture2D" uid="uid://cgtsjnarw3fmc" path="res://Sprites/Stick.png" id="3_jolof"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tna5e"]
+sky_top_color = Color(0.2004483, 0.13447186, 0.0968181, 1)
+sky_horizon_color = Color(0.2720561, 0.23989233, 0.39092526, 1)
+sky_curve = 0.15528972
+ground_bottom_color = Color(0.016083814, 0.0105781825, 0.14713901, 1)
+ground_horizon_color = Color(0.42352942, 0.30588236, 0.08235294, 1)
+
+[sub_resource type="Sky" id="Sky_wckme"]
+sky_material = SubResource("ProceduralSkyMaterial_tna5e")
+
+[sub_resource type="Environment" id="Environment_dwxf4"]
+background_mode = 1
+background_color = Color(3.308989e-08, 0, 0.17081508, 1)
+sky = SubResource("Sky_wckme")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_tna5e"]
+viewport_path = NodePath("Table/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wckme"]
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_dwxf4"]
+material = SubResource("StandardMaterial3D_wckme")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="Animation" id="Animation_dwxf4"]
+resource_name = "Aim"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.1496122, 2), Vector3(0, 1.15, 2.794)]
+}
+
+[sub_resource type="Animation" id="Animation_jolof"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.1496122, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_f5eba"]
+resource_name = "Shoot"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.46666664, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1.15, 1.7), Vector3(0, 1.15, 1.7), Vector3(0, 1.15, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f5eba"]
+_data = {
+&"Aim": SubResource("Animation_dwxf4"),
+&"RESET": SubResource("Animation_jolof"),
+&"Shoot": SubResource("Animation_f5eba")
+}
+
+[node name="Irl" type="Node3D" unique_id=660471384]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=301190033]
+environment = SubResource("Environment_dwxf4")
+
+[node name="Table" type="Sprite3D" parent="." unique_id=674158167]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 3.68, 0, 1.92)
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = SubResource("ViewportTexture_tna5e")
+
+[node name="SubViewport" type="SubViewport" parent="Table" unique_id=1946200329]
+transparent_bg = true
+size = Vector2i(736, 384)
+
+[node name="Balleroom" parent="Table/SubViewport" unique_id=657748663 instance=ExtResource("1_tna5e")]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1125409577]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, 1.9174213)
+script = ExtResource("3_dwxf4")
+
+[node name="Sprite" type="Sprite3D" parent="Player" unique_id=1526869410]
+transform = Transform3D(1, 0, 0, 0, 0.86602545, 0.50000006, 0, -0.50000006, 0.86602545, 0, 1.1496122, 2)
+axis = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("3_jolof")
+
+[node name="Camera Aim" type="MeshInstance3D" parent="Player" unique_id=1164794778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0067552254, 0)
+mesh = SubResource("SphereMesh_dwxf4")
+
+[node name="Camera Pivot" type="Node3D" parent="Player/Camera Aim" unique_id=7522978]
+
+[node name="Camera3D" type="Camera3D" parent="Player/Camera Aim/Camera Pivot" unique_id=1059255785]
+transform = Transform3D(1, 6.946556e-09, 9.052925e-09, -1.0542357e-08, 0.8660253, 0.50000006, -4.366783e-09, -0.50000006, 0.8660253, 0, 3, 3)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=445901277]
+libraries/ = SubResource("AnimationLibrary_f5eba")
+
+[node name="Aim Cooldown" type="Timer" parent="Player" unique_id=271631666]
+one_shot = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=717621117]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.540865, 3, 2)
+light_color = Color(1, 0.81960785, 0.5294118, 1)
+shadow_enabled = true
+spot_range = 8.057191
+spot_angle = 64.32199
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1533872189]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 5.540865, 3, 2)
+light_color = Color(1, 0.81960785, 0.5294118, 1)
+shadow_enabled = true
+spot_range = 8.057191
+spot_angle = 64.32199
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=648372213]
+
+[node name="VBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=132694314]
+offset_right = 104.0
+offset_bottom = 104.0
+
+[connection signal="timeout" from="Player/Aim Cooldown" to="Player" method="_on_aim_cooldown_timeout"]

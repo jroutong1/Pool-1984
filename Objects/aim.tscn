@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b80pkyvgh05hk"]
+
+[ext_resource type="Script" uid="uid://box34yrhv75ks" path="res://Objects/aim.gd" id="1_ltvnm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dsc26"]
+radius = 0.5
+
+[node name="Aim" type="Area2D" unique_id=319895797]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ltvnm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1978882728]
+shape = SubResource("CircleShape2D_dsc26")
+debug_color = Color(0.76032406, 0.0004830402, 0.7683003, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
